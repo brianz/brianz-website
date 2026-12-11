@@ -1,0 +1,168 @@
+---
+import Icon from './Icon.astro';
+import { practices } from '../data/site';
+---
+
+<section class="section wrap" id="practice" aria-labelledby="practice-title">
+  <div class="section-head">
+    <h2 id="practice-title">How I think about reliability</h2>
+    <p>One problem, three eras. Each policy is how I react when I see it; the green notes are proof you can check.</p>
+  </div>
+
+  <div class="flows">
+    {
+      practices.map((p, i) => (
+        <article class="flow" id={p.id} aria-labelledby={`${p.id}-title`}>
+          <div class="lead">
+            <h3 id={`${p.id}-title`}>{p.title}</h3>
+            <p class="sticky sticky--policy policy" style={`--tilt:${i % 2 ? 1.2 : -1.4}deg`}>
+              {p.policy}
+            </p>
+          </div>
+
+          <div class="body">
+            <p>{p.body}</p>
+            <div class="sticky sticky--readmodel proof" style={`--tilt:${i % 2 ? -0.6 : 0.7}deg`}>
+              <h4>Check the work</h4>
+              <ul>
+                {p.proof.map((item) => (
+                  <li>
+                    <a href={item.href} rel="noopener">
+                      {item.label}
+                      <Icon name="external" class="ext" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <ul class="outcomes" aria-label={`Outcomes in ${p.title}`}>
+            {p.outcomes.map((o, j) => (
+              <li class="sticky sticky--event" style={`--tilt:${((i + j) % 3) - 1}deg`}>
+                {o}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .flows {
+    display: grid;
+    gap: var(--space-9);
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: minmax(0, 3.6fr) minmax(0, 4.6fr) minmax(0, 3.6fr);
+    gap: var(--space-6) clamp(1.5rem, 3vw, 3.25rem);
+    align-items: start;
+  }
+
+  .lead {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .lead h3 {
+    font-size: var(--step-2);
+  }
+
+  .policy {
+    font-size: var(--step-1);
+    font-weight: 620;
+    padding: var(--space-5) var(--space-5) var(--space-6);
+    line-height: 1.2;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: 0.35rem;
+  }
+
+  .body > p {
+    font-size: var(--step-0);
+    max-width: 60ch;
+  }
+
+  .proof {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    font-family: var(--font-body);
+    font-weight: 400;
+  }
+
+  .proof h4 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-marker);
+    font-size: var(--step-0);
+    font-weight: 680;
+  }
+
+  .proof ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .proof a {
+    font-size: var(--step--1);
+    line-height: 1.35;
+    text-decoration-color: rgb(27 26 23 / 0.5);
+  }
+
+  .proof :global(.ext) {
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.25em;
+    vertical-align: -0.05em;
+  }
+
+  .outcomes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .outcomes li {
+    font-size: 1.02rem;
+    font-weight: 620;
+    min-height: 7.5rem;
+    padding: 0.8rem 0.85rem 1rem;
+  }
+
+  @media (max-width: 1080px) {
+    .flow {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    }
+    .outcomes {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .flows {
+      gap: var(--space-8);
+    }
+    .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .outcomes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .outcomes li {
+      min-height: 6.5rem;
+    }
+  }
+</style>

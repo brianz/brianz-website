@@ -1,0 +1,236 @@
+---
+import { Image } from 'astro:assets';
+import CommandSticky from './CommandSticky.svelte';
+import headshot from '../assets/photos/headshot.jpg';
+import { hotspots } from '../data/site';
+
+const legend = [
+  { kind: 'event', label: 'What happened' },
+  { kind: 'command', label: 'What you can do' },
+  { kind: 'actor', label: 'Who' },
+  { kind: 'policy', label: 'How I think' },
+  { kind: 'readmodel', label: 'Proof' },
+  { kind: 'hotspot', label: 'Hard problems' },
+];
+const hotTilts = [3, -2.5, 2, -3.5];
+---
+
+<header class="hero wrap">
+  <div class="board">
+    <div class="sticky sticky--aggregate aggregate place" style="--tilt:-0.8deg; --i:0">
+      <h1>Brian Zambrano</h1>
+      <p class="thesis">
+        I help teams build distributed systems that keep their promises, from event-driven serverless to AI agents.
+      </p>
+      <p class="proof">
+        Staff Solutions Architect at <strong>Temporal</strong>. Before that, AWS: the Generative AI Innovation Center and the
+        Serverless specialist team. Author of <em>Serverless Design Patterns and Best Practices</em>, five-time re:Invent
+        speaker, founder of RoastLog.
+      </p>
+    </div>
+
+    <div class="commands">
+      <CommandSticky client:idle label="Invite me to speak" actor="Event organizer" intent="speak" tilt={1.2} actorTilt={-5} index={1} place />
+      <CommandSticky client:idle label="Ask about advising" actor="Engineering leader or founder" intent="advise" tilt={-1.4} actorTilt={3} index={3} place />
+    </div>
+
+    <div class="side">
+      <figure class="print portrait" style="--tilt:2.2deg">
+        <span class="tape" style="top:-12px; left:50%; translate:-50% 0; rotate:-3deg"></span>
+        <Image src={headshot} alt="Brian Zambrano outdoors in a ball cap, smiling" widths={[280, 440, 560]} sizes="(max-width: 1080px) 46vw, 280px" />
+        <figcaption>Fort Collins, Colorado</figcaption>
+      </figure>
+      <div class="hotspots">
+        <h2 class="visually-hidden">Hard problems I work on</h2>
+        <ul>
+          {
+            hotspots.map((text, i) => (
+              <li class="sticky sticky--hotspot place" style={`--tilt:${hotTilts[i % hotTilts.length]}deg; --i:${i + 4}`}>
+                {text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <ul class="legend" aria-label="Sticky note key">
+    {
+      legend.map((item) => (
+        <li>
+          <span class={`swatch sticky--${item.kind}`} aria-hidden="true" />
+          {item.label}
+        </li>
+      ))
+    }
+  </ul>
+</header>
+
+<style>
+  .hero {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-5);
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 6.2fr) minmax(0, 3.3fr) minmax(0, 3fr);
+    gap: var(--space-6) clamp(1.5rem, 2.6vw, 3rem);
+    align-items: start;
+  }
+
+  .aggregate {
+    padding: clamp(1.5rem, 2.6vw, 2.4rem);
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  h1 {
+    font-size: var(--step-4);
+    font-weight: 760;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
+  }
+
+  .thesis {
+    font-size: var(--step-2);
+    font-weight: 560;
+    line-height: 1.18;
+    max-width: 24ch;
+  }
+
+  .proof {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    color: var(--ink-on-yellow);
+    max-width: 52ch;
+  }
+
+  .commands {
+    display: grid;
+    gap: var(--space-5);
+    padding-top: var(--space-4);
+  }
+
+  .side {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .portrait {
+    width: min(100%, 15.5rem);
+    justify-self: center;
+  }
+
+  .portrait :global(img) {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+
+  .hotspots ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .hotspots li {
+    font-size: var(--step--1);
+    font-weight: 620;
+    padding: 0.7rem 0.75rem 0.9rem;
+    min-height: 5.5rem;
+  }
+
+  .legend {
+    list-style: none;
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    font-family: var(--font-marker);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .swatch {
+    width: 1.05em;
+    height: 1.05em;
+    background: var(--bg);
+    box-shadow: 0 1px 2px rgb(40 30 10 / 0.25);
+  }
+
+  @media (max-width: 1080px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .aggregate {
+      grid-column: 1 / -1;
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: var(--space-4);
+    }
+    .board {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--space-4);
+    }
+    .aggregate {
+      padding: 1.25rem 1.25rem 1.4rem;
+      gap: var(--space-3);
+    }
+    h1 {
+      font-size: 2.35rem;
+    }
+    .thesis {
+      font-size: 1.28rem;
+    }
+    .proof {
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .commands {
+      gap: var(--space-2);
+      padding-top: 0;
+    }
+    .commands :global(.command) {
+      min-height: 0;
+      padding: 1.6rem 1.1rem 0.95rem;
+      font-size: 1.3rem;
+    }
+    .commands :global(.pair) {
+      padding-top: 2.1rem;
+    }
+    .side {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+      gap: var(--space-4);
+    }
+    .hotspots ul {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .hotspots li {
+      min-height: 0;
+    }
+    .legend {
+      margin-top: var(--space-6);
+    }
+  }
+</style>

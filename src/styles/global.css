@@ -1,0 +1,333 @@
+@import '@fontsource-variable/shantell-sans/full.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+
+:root {
+  color-scheme: light;
+
+  /* The room: a warm grey wall, a cool white plotter-paper roll, marker ink. */
+  --wall: #d6d0c4;
+  --wall-ink: #3b372f;
+  --paper: #f3f6f7;
+  --paper-edge: #dde2e3;
+  --ink: #1b1a17;
+  --ink-soft: #46433b;
+  --rule: rgb(27 26 23 / 0.16);
+
+  /* Secondary text written on a sticky is tinted from that sticky's hue, never grey. */
+  --ink-on-yellow: #3d3a2a;
+  --ink-on-orange: #3a2a14;
+  --ink-on-green: #2f4a20;
+
+  /* EventStorming notation. Colour means role, never decoration. */
+  --event: #ffa24c;      /* domain event: what happened */
+  --command: #7dc6f1;    /* command: what you can do */
+  --actor: #fff27f;      /* actor: who */
+  --aggregate: #ffe45c;  /* aggregate: the system or person that owns it */
+  --policy: #caa9f3;     /* policy: how I think */
+  --readmodel: #a9e08c;  /* read model: proof you can check */
+  --hotspot: #ff70a8;    /* hotspot: hard problem */
+  --tape: rgb(236 226 186 / 0.88);
+  --tape-edge: rgb(190 178 130 / 0.5);
+
+  --focus: #0b5cad;
+
+  --font-marker: 'Shantell Sans Variable', 'Comic Neue', 'Segoe Print', cursive;
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 1.95rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem);
+  --step-4: clamp(2.6rem, 1.9rem + 3.4vw, 5.1rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --gutter: clamp(16px, 4vw, 56px);
+
+  --sticky-shadow: 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32);
+  --sticky-shadow-lift: 0 2px 2px rgb(40 30 10 / 0.08), 0 18px 26px -10px rgb(40 30 10 / 0.38);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--wall);
+  /* faint plaster texture on the wall */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--actor);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgb(27 26 23 / 0.45);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-marker);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+/* The paper roll that carries the whole page. */
+.paper {
+  position: relative;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.27 0 0 0 0 0.3 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 1px var(--paper-edge), 0 2px 3px rgb(40 30 10 / 0.12), 0 24px 40px -24px rgb(40 30 10 / 0.42);
+  margin-inline: auto;
+  width: calc(100% - 2 * clamp(0px, 2.2vw, 36px));
+  max-width: 1520px;
+  /* tilted notes and prints stay on the roll; nothing hangs past its edge */
+  overflow-x: clip;
+  overflow-clip-margin: 0;
+}
+
+/* The roll's torn top edge where it comes off the wall rail. */
+.paper::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 7px;
+  background: var(--paper);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='7' preserveAspectRatio='none'%3E%3Cpath d='M0 7 L0 4 L3 2 L7 4 L11 1 L15 3 L19 2 L23 5 L27 2 L31 3 L35 1 L40 4 L40 7Z'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 7px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='7' preserveAspectRatio='none'%3E%3Cpath d='M0 7 L0 4 L3 2 L7 4 L11 1 L15 3 L19 2 L23 5 L27 2 L31 3 L35 1 L40 4 L40 7Z'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 7px;
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+/* Section heading written on the paper in marker. */
+.section {
+  padding-block: var(--space-9) var(--space-8);
+  border-top: 2px dashed var(--rule);
+}
+
+.section-head {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-7);
+  max-width: 62ch;
+}
+
+.section-head h2 {
+  font-size: var(--step-3);
+}
+
+.section-head p {
+  color: var(--ink-soft);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Sticky notes ---------- */
+.sticky {
+  --tilt: 0deg;
+  --bg: var(--event);
+  position: relative;
+  display: block;
+  background: var(--bg);
+  color: var(--ink);
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  rotate: var(--tilt);
+  box-shadow: var(--sticky-shadow);
+  font-family: var(--font-marker);
+  font-weight: 560;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: box-shadow 260ms var(--ease-out), translate 260ms var(--ease-out), rotate 260ms var(--ease-out);
+}
+
+/* the adhesive strip shades the top, the free edge curls away at the bottom */
+.sticky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.045) 0, transparent 18%, transparent 78%, rgb(0 0 0 / 0.06) 100%);
+}
+
+.sticky--event { --bg: var(--event); }
+.sticky--command { --bg: var(--command); }
+.sticky--actor { --bg: var(--actor); }
+.sticky--aggregate { --bg: var(--aggregate); }
+.sticky--policy { --bg: var(--policy); }
+.sticky--readmodel { --bg: var(--readmodel); }
+.sticky--hotspot { --bg: var(--hotspot); }
+
+a.sticky,
+button.sticky {
+  cursor: pointer;
+}
+
+a.sticky:hover,
+button.sticky:hover {
+  translate: 0 -3px;
+  rotate: calc(var(--tilt) * 0.4);
+  box-shadow: var(--sticky-shadow-lift);
+}
+
+a.sticky:active,
+button.sticky:active {
+  translate: 0 0;
+  box-shadow: var(--sticky-shadow);
+}
+
+/* Placed onto the wall once, on load: lifted, then pressed flat. Always visible. */
+@keyframes place {
+  from {
+    translate: 0 -10px;
+    scale: 1.03;
+    box-shadow: var(--sticky-shadow-lift);
+  }
+}
+
+.place {
+  animation: place 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* Masking tape */
+.tape {
+  position: absolute;
+  width: 92px;
+  height: 26px;
+  background: var(--tape);
+  border-inline: 1px dashed var(--tape-edge);
+  box-shadow: 0 1px 2px rgb(40 30 10 / 0.12);
+  z-index: 2;
+}
+
+/* Printed photo taped to the paper */
+.print {
+  position: relative;
+  background: #fff;
+  padding: 10px 10px 12px;
+  box-shadow: var(--sticky-shadow);
+  rotate: var(--tilt, 0deg);
+}
+
+.print img {
+  width: 100%;
+  height: auto;
+}
+
+.print figcaption {
+  font-family: var(--font-marker);
+  font-size: var(--step--1);
+  padding-top: var(--space-2);
+  color: var(--ink-soft);
+  line-height: 1.25;
+}
+
+/* Small command-style link used for outbound actions */
+.cmd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  background: var(--command);
+  padding: 0.55em 0.9em 0.6em;
+  font-family: var(--font-marker);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--sticky-shadow);
+  transition: translate 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.cmd-link:hover {
+  translate: 0 -2px;
+  box-shadow: var(--sticky-shadow-lift);
+}
+
+.cmd-link svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}

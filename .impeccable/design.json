@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:00:00Z",
+  "title": "Design System: brianz.bz",
+  "extensions": {
+    "colorMeta": {
+      "wall": {
+        "role": "neutral",
+        "displayName": "Plaster Wall",
+        "canonical": "oklch(85.9% 0.018 85)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#423f39",
+          "#615d55",
+          "#858075",
+          "#a8a49c",
+          "#cdcac5",
+          "#efeeec"
+        ]
+      },
+      "wall-ink": {
+        "role": "neutral",
+        "displayName": "Wall Ink",
+        "canonical": "oklch(33.8% 0.015 85)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#252421",
+          "#423f3a",
+          "#615d56",
+          "#848077",
+          "#a7a49d",
+          "#cccac6",
+          "#efeeed"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Plotter Paper",
+        "canonical": "oklch(97.1% 0.003 220)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#232424",
+          "#3e4040",
+          "#5c5e5f",
+          "#7e8182",
+          "#a3a5a5",
+          "#c9cbcb",
+          "#eeeeef"
+        ]
+      },
+      "paper-edge": {
+        "role": "neutral",
+        "displayName": "Paper Edge",
+        "canonical": "oklch(90.9% 0.006 211)",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#232425",
+          "#3e4041",
+          "#5b5e5f",
+          "#7d8182",
+          "#a2a5a6",
+          "#c9cbcb",
+          "#eeeeef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Marker Ink",
+        "canonical": "oklch(21.8% 0.006 92)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242423",
+          "#40403e",
+          "#5e5d5b",
+          "#81807c",
+          "#a5a4a2",
+          "#cbcac9",
+          "#efeeee"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(38.3% 0.014 90)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252421",
+          "#41403b",
+          "#605d57",
+          "#838077",
+          "#a7a49e",
+          "#cccac6",
+          "#efeeed"
+        ]
+      },
+      "ink-on-yellow": {
+        "role": "neutral",
+        "displayName": "Olive Ink",
+        "canonical": "oklch(36.6% 0.025 99)",
+        "tonalRamp": [
+          "#0d0c07",
+          "#26241a",
+          "#3d3a2a",
+          "#5f5b45",
+          "#837e63",
+          "#a7a38b",
+          "#ccc9b8",
+          "#efeee6"
+        ]
+      },
+      "ink-on-orange": {
+        "role": "neutral",
+        "displayName": "Umber Ink",
+        "canonical": "oklch(30.6% 0.040 70)",
+        "tonalRamp": [
+          "#0e0904",
+          "#261b0c",
+          "#3a2a14",
+          "#5e4628",
+          "#836542",
+          "#a98a6a",
+          "#cfb9a0",
+          "#f2e9df"
+        ]
+      },
+      "ink-on-green": {
+        "role": "neutral",
+        "displayName": "Moss Ink",
+        "canonical": "oklch(37.7% 0.067 135)",
+        "tonalRamp": [
+          "#0a1006",
+          "#1b2b12",
+          "#2f4a20",
+          "#466a33",
+          "#5f8d4a",
+          "#89ae77",
+          "#b9d1ac",
+          "#e8f1e3"
+        ]
+      },
+      "print-white": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "event": {
+        "role": "secondary",
+        "displayName": "Event Orange",
+        "canonical": "oklch(79.1% 0.149 60)",
+        "tonalRamp": [
+          "#160700",
+          "#3a1b00",
+          "#613200",
+          "#8c4a00",
+          "#be6600",
+          "#d4955f",
+          "#e8c2a4",
+          "#faebe0"
+        ]
+      },
+      "command": {
+        "role": "primary",
+        "displayName": "Command Blue",
+        "canonical": "oklch(79.5% 0.095 236)",
+        "tonalRamp": [
+          "#030d14",
+          "#0d2735",
+          "#1c445a",
+          "#2d6483",
+          "#4089b1",
+          "#7cacc9",
+          "#b4cfe0",
+          "#e6f0f7"
+        ]
+      },
+      "actor": {
+        "role": "secondary",
+        "displayName": "Actor Yellow",
+        "canonical": "oklch(94.9% 0.137 103)",
+        "tonalRamp": [
+          "#0e0b00",
+          "#2a2500",
+          "#484100",
+          "#6a5f00",
+          "#908200",
+          "#b0a75e",
+          "#d1cda4",
+          "#f1efe0"
+        ]
+      },
+      "aggregate": {
+        "role": "secondary",
+        "displayName": "Aggregate Yellow",
+        "canonical": "oklch(91.7% 0.155 98)",
+        "tonalRamp": [
+          "#100b00",
+          "#2d2300",
+          "#4d3f00",
+          "#715c00",
+          "#997f00",
+          "#b7a550",
+          "#d5cc9d",
+          "#f2efde"
+        ]
+      },
+      "policy": {
+        "role": "tertiary",
+        "displayName": "Policy Lilac",
+        "canonical": "oklch(79.0% 0.108 304)",
+        "tonalRamp": [
+          "#0e0814",
+          "#291e36",
+          "#48365c",
+          "#695085",
+          "#8f6fb4",
+          "#af99cc",
+          "#d1c4e2",
+          "#f1ecf8"
+        ]
+      },
+      "readmodel": {
+        "role": "tertiary",
+        "displayName": "Read-Model Green",
+        "canonical": "oklch(84.9% 0.125 135)",
+        "tonalRamp": [
+          "#060e03",
+          "#182a0d",
+          "#2d491c",
+          "#436a2d",
+          "#5d9040",
+          "#8db17a",
+          "#bdd2b2",
+          "#e9f2e5"
+        ]
+      },
+      "hotspot": {
+        "role": "tertiary",
+        "displayName": "Hotspot Pink",
+        "canonical": "oklch(73.3% 0.182 358)",
+        "tonalRamp": [
+          "#19030b",
+          "#400f24",
+          "#6b1f3f",
+          "#9a305d",
+          "#d04580",
+          "#e481a4",
+          "#f3b7ca",
+          "#ffe7ee"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Blue",
+        "canonical": "oklch(47.8% 0.147 254)",
+        "tonalRamp": [
+          "#020b1a",
+          "#0b2442",
+          "#19406e",
+          "#285e9e",
+          "#3981d6",
+          "#77a8e4",
+          "#b1cdf1",
+          "#e5f0fe"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on the hero aggregate note only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings written on the paper; product names on aggregate notes."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Command sticky labels, hero thesis, timeline heading, practice titles, book title."
+      },
+      "sticky": {
+        "displayName": "Sticky",
+        "purpose": "Marker text on event, policy and hotspot notes; steps down on smaller notes, never below label size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running prose in Atkinson, 52 to 62ch, including prose that sits on a note."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Faded Ink paragraph under a section headline, max 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Actor notes, legend, captions, cmd-link text, talk codes."
+      },
+      "lane-label": {
+        "displayName": "Lane Label",
+        "purpose": "Uppercase vertical swimlane labels and pivot-tape writing only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticky",
+        "value": "0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)",
+        "purpose": "Every note, print and cmd-link at rest."
+      },
+      {
+        "name": "sticky-lift",
+        "value": "0 2px 2px rgb(40 30 10 / 0.08), 0 18px 26px -10px rgb(40 30 10 / 0.38)",
+        "purpose": "Hover on interactive notes, placement start frame, the Play button."
+      },
+      {
+        "name": "paper-roll",
+        "value": "0 0 0 1px var(--paper-edge), 0 2px 3px rgb(40 30 10 / 0.12), 0 24px 40px -24px rgb(40 30 10 / 0.42)",
+        "purpose": "The page sheet hanging on the wall."
+      },
+      {
+        "name": "pressed-small",
+        "value": "0 1px 2px rgb(40 30 10 / 0.25)",
+        "purpose": "Tiny paper bits pressed flat: legend swatches, talk tabs, Watch tags."
+      },
+      {
+        "name": "tape",
+        "value": "0 1px 2px rgb(40 30 10 / 0.12)",
+        "purpose": "Masking tape strips."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for every transition and the place animation."
+      },
+      {
+        "name": "place",
+        "value": "700ms ease-out both, stagger 70ms per note; from translate 0 -10px, scale 1.03, lift shadow",
+        "purpose": "Notes settle onto the wall once on load; always visible at rest."
+      },
+      {
+        "name": "sticky-hover",
+        "value": "260ms; translate 0 -3px, tilt to 40%, lift shadow",
+        "purpose": "Interactive notes lift when touched; active presses flat."
+      },
+      {
+        "name": "cmd-hover",
+        "value": "220ms; translate 0 -2px, lift shadow",
+        "purpose": "Cmd-link lift."
+      },
+      {
+        "name": "wash",
+        "value": "200ms background-color",
+        "purpose": "List row and outline button hover washes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition 0.01ms; scroll-behavior auto",
+        "purpose": "Notes appear already placed."
+      },
+      {
+        "name": "timeline-snap",
+        "value": "scroll-snap-type: x mandatory; scroll-padding-left 3.6rem; snap off while dragging and below 760px",
+        "purpose": "The timeline roll always rests on a whole year column, opened on the newest end."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px"
+      },
+      {
+        "name": "timeline-vertical",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "narrow-desktop",
+        "value": "1080px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Command Sticky",
+      "kind": "button",
+      "refersTo": "command-sticky",
+      "description": "Primary action: a tall blue note with an attached yellow actor note naming who it is for.",
+      "html": "<div class=\"ds-pair\"><span class=\"ds-sticky ds-actor\">Event organizer</span><a class=\"ds-sticky ds-command\" href=\"#\"><span>Invite me to speak</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16\"/><path d=\"m14 6 6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-pair { position: relative; padding-top: 2.6rem; max-width: 18rem; } .ds-sticky { position: relative; display: block; color: var(--ink, #1b1a17); font-family: var(--font-marker, 'Shantell Sans Variable', cursive); line-height: 1.15; text-decoration: none; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.045) 0, transparent 18%, transparent 78%, rgb(0 0 0 / 0.06) 100%); } .ds-actor { position: absolute; top: 0; left: -0.4rem; z-index: 2; background-color: var(--actor, #fff27f); padding: 0.45rem 0.7rem 0.55rem; font-size: 0.9rem; font-weight: 600; rotate: -5deg; } .ds-command { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; min-height: 9.5rem; padding: 2.1rem 1.5rem 1.5rem; background-color: var(--command, #7dc6f1); font-size: 1.7rem; font-weight: 700; line-height: 1.05; rotate: 1.2deg; cursor: pointer; transition: box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1), translate 260ms cubic-bezier(0.16, 1, 0.3, 1), rotate 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-command svg { width: 1.6rem; height: 1.6rem; flex: none; transition: translate 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-command:hover { translate: 0 -3px; rotate: 0.48deg; box-shadow: var(--sticky-shadow-lift, 0 2px 2px rgb(40 30 10 / 0.08), 0 18px 26px -10px rgb(40 30 10 / 0.38)); } .ds-command:hover svg { translate: 4px 0; } .ds-command:active { translate: 0 0; } .ds-command:focus-visible { outline: 3px solid var(--focus, #0b5cad); outline-offset: 3px; }"
+    },
+    {
+      "name": "Cmd-link",
+      "kind": "button",
+      "refersTo": "cmd-link",
+      "description": "Secondary action as a small blue note-chip: nav contact, Visit links, timeline controls.",
+      "html": "<a class=\"ds-cmd-link\" href=\"#\">Visit roastlog.com <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 4h6v6\"/><path d=\"M20 4 11 13\"/><path d=\"M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5\"/></svg></a>",
+      "css": ".ds-cmd-link { display: inline-flex; align-items: center; gap: 0.45em; background: var(--command, #7dc6f1); color: var(--ink, #1b1a17); padding: 0.55em 0.9em 0.6em; font-family: var(--font-marker, 'Shantell Sans Variable', cursive); font-weight: 600; text-decoration: none; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-cmd-link svg { width: 1em; height: 1em; flex: none; } .ds-cmd-link:hover { translate: 0 -2px; box-shadow: var(--sticky-shadow-lift, 0 2px 2px rgb(40 30 10 / 0.08), 0 18px 26px -10px rgb(40 30 10 / 0.38)); } .ds-cmd-link:focus-visible { outline: 3px solid var(--focus, #0b5cad); outline-offset: 3px; }"
+    },
+    {
+      "name": "Event Sticky",
+      "kind": "card",
+      "refersTo": "sticky-event",
+      "description": "An orange domain-event note: what happened. Timeline entries, product events, practice outcomes. Detail line in Umber Ink.",
+      "html": "<div class=\"ds-event\"><span class=\"ds-event-text\">Joined Temporal</span><span class=\"ds-event-detail\">Staff Solutions Architect, durable execution</span></div>",
+      "css": ".ds-event { display: grid; gap: 0.5rem; align-content: start; width: 10.5rem; min-height: 8.5rem; padding: 0.8rem 0.85rem 1rem; background-color: var(--event, #ffa24c); background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.045) 0, transparent 18%, transparent 78%, rgb(0 0 0 / 0.06) 100%); color: var(--ink, #1b1a17); rotate: -1.6deg; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); } .ds-event-text { font-family: var(--font-marker, 'Shantell Sans Variable', cursive); font-size: 1.12rem; font-weight: 650; line-height: 1.12; } .ds-event-detail { font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', sans-serif); font-size: 0.82rem; line-height: 1.35; color: var(--ink-on-orange, #3a2a14); }"
+    },
+    {
+      "name": "Policy Sticky",
+      "kind": "card",
+      "refersTo": "sticky-policy",
+      "description": "A lilac policy note: how Brian reacts when he sees a problem.",
+      "html": "<p class=\"ds-policy\">Whenever a step can fail, make retrying it safe.</p>",
+      "css": ".ds-policy { margin: 0; max-width: 18rem; padding: 1.5rem 1.5rem 2rem; background-color: var(--policy, #caa9f3); background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.045) 0, transparent 18%, transparent 78%, rgb(0 0 0 / 0.06) 100%); color: var(--ink, #1b1a17); font-family: var(--font-marker, 'Shantell Sans Variable', cursive); font-size: 1.3rem; font-weight: 620; line-height: 1.2; rotate: -1.4deg; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); }"
+    },
+    {
+      "name": "Read-Model Proof",
+      "kind": "card",
+      "refersTo": "sticky-readmodel",
+      "description": "A green read-model note holding checkable proof links in Atkinson under a marker heading.",
+      "html": "<div class=\"ds-proof\"><h4>Check the work</h4><ul><li><a href=\"#\">AWS Compute Blog: idempotent event handlers</a></li><li><a href=\"#\">FAST repository on GitHub</a></li></ul></div>",
+      "css": ".ds-proof { max-width: 22rem; padding: 1rem 1.5rem 1.5rem; background-color: var(--readmodel, #a9e08c); background-image: linear-gradient(to bottom, rgb(0 0 0 / 0.045) 0, transparent 18%, transparent 78%, rgb(0 0 0 / 0.06) 100%); color: var(--ink, #1b1a17); rotate: 0.7deg; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', sans-serif); } .ds-proof h4 { margin: 0 0 0.5rem; font-family: var(--font-marker, 'Shantell Sans Variable', cursive); font-size: 1.05rem; font-weight: 680; } .ds-proof ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; } .ds-proof a { color: inherit; font-size: 0.9rem; line-height: 1.35; text-underline-offset: 0.2em; text-decoration-color: rgb(27 26 23 / 0.5); } .ds-proof a:hover { text-decoration-color: currentColor; } .ds-proof a:focus-visible { outline: 3px solid var(--focus, #0b5cad); outline-offset: 3px; }"
+    },
+    {
+      "name": "Taped Print",
+      "kind": "custom",
+      "refersTo": "print",
+      "description": "A photo printed on white stock, tilted, held by masking tape, with a marker caption.",
+      "html": "<figure class=\"ds-print\"><span class=\"ds-tape\"></span><div class=\"ds-photo\"></div><figcaption>Fort Collins, Colorado</figcaption></figure>",
+      "css": ".ds-print { position: relative; margin: 1rem 0 0; width: 14rem; background: #fff; padding: 10px 10px 12px; rotate: 2.2deg; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); } .ds-photo { aspect-ratio: 1; background: linear-gradient(135deg, #9aa59c, #5f6b63); } .ds-print figcaption { padding-top: 0.5rem; font-family: var(--font-marker, 'Shantell Sans Variable', cursive); font-size: 0.9rem; line-height: 1.25; color: var(--ink-soft, #46433b); } .ds-tape { position: absolute; top: -12px; left: 50%; translate: -50% 0; rotate: -3deg; width: 92px; height: 26px; z-index: 2; background: var(--tape, rgb(236 226 186 / 0.88)); border-inline: 1px dashed var(--tape-edge, rgb(190 178 130 / 0.5)); box-shadow: 0 1px 2px rgb(40 30 10 / 0.12); }"
+    },
+    {
+      "name": "Wall Nav",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Marker nav on the wall above the paper roll; underline draws in on hover, contact as a cmd-link.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-home\" href=\"#\">brianz.bz</a><ul><li><a href=\"#\">Timeline</a></li><li><a href=\"#\">How I think</a></li><li><a href=\"#\">Talks</a></li></ul><a class=\"ds-contact\" href=\"#\">Get in touch</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 2rem; padding: 1rem 1.5rem; background: var(--wall, #d6d0c4); font-family: var(--font-marker, 'Shantell Sans Variable', cursive); color: var(--wall-ink, #3b372f); } .ds-home { font-weight: 760; font-size: 1.3rem; text-decoration: none; color: var(--ink, #1b1a17); } .ds-nav ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 1.5rem; } .ds-nav ul a { color: inherit; font-weight: 600; text-decoration: none; padding-block: 0.25rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav ul a:hover { background-size: 100% 2px; } .ds-nav a:focus-visible { outline: 3px solid var(--focus, #0b5cad); outline-offset: 3px; } .ds-contact { display: inline-flex; background: var(--command, #7dc6f1); color: var(--ink, #1b1a17); padding: 0.55em 0.9em 0.6em; font-size: 0.9rem; font-weight: 600; text-decoration: none; box-shadow: var(--sticky-shadow, 0 1px 1px rgb(40 30 10 / 0.1), 0 8px 14px -6px rgb(40 30 10 / 0.32)); transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-contact:hover { translate: 0 -2px; }"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Talks and writing lists: ink top rule, hairline rows, notation-colour hover wash.",
+      "html": "<ul class=\"ds-rows\"><li><a href=\"#\"><span class=\"ds-t\">Building durable AI agents</span><span class=\"ds-n\">AWS Compute Blog</span></a></li><li><a href=\"#\"><span class=\"ds-t\">Event-driven patterns at scale</span><span class=\"ds-n\">AWS Architecture Blog</span></a></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink, #1b1a17); font-family: var(--font-body, 'Atkinson Hyperlegible Next Variable', sans-serif); } .ds-rows a { display: grid; gap: 0.15rem; padding: 1rem 0.5rem; border-bottom: 1px solid rgb(27 26 23 / 0.16); color: var(--ink, #1b1a17); text-decoration: none; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-rows a:hover { background: rgb(169 224 140 / 0.22); } .ds-rows a:hover .ds-t { text-decoration: underline; } .ds-rows a:focus-visible { outline: 3px solid var(--focus, #0b5cad); outline-offset: 3px; } .ds-t { font-weight: 700; line-height: 1.35; text-underline-offset: 0.2em; } .ds-n { font-size: 0.9rem; color: var(--ink-soft, #46433b); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Low-emphasis utility action, such as revealing the email address.",
+      "html": "<button type=\"button\" class=\"ds-outline\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"1.5\"/><path d=\"m4 7 8 6 8-6\"/></svg>Show my email address</button>",
+      "css": ".ds-outline { display: inline-flex; align-items: center; gap: 0.5em; background: transparent; border: 2px solid var(--ink, #1b1a17); border-radius: 0; padding: 0.5rem 0.9rem; color: var(--ink, #1b1a17); font: inherit; font-family: var(--font-marker, 'Shantell Sans Variable', cursive); font-weight: 650; cursor: pointer; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-outline svg { width: 1.1em; height: 1.1em; } .ds-outline:hover { background: rgb(27 26 23 / 0.06); } .ds-outline:focus-visible { outline: 3px solid var(--focus, #0b5cad); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The EventStorming Wall",
+    "overview": "The site is Brian's own workshop ritual made into a page: a cool white plotter-paper roll hung on a warm grey plaster wall, covered in square sticky notes written in marker. The notation is Brandolini's, and it is used literally. Orange events record what happened, blue commands are what a visitor can do, yellow actors and aggregates name who and what, lilac policies say how he thinks, green read models are proof you can check, and pink hotspots mark the hard problems. A legend on the wall teaches the key once; from then on colour carries meaning, not mood.\n\nDensity is workshop-wall density: generous paper margins between sections (7rem above, 4.5rem below), clusters of stickies packed close inside a flow. Everything physical behaves physically. Notes sit at small rotations, cast warm soft shadows, lift a few pixels when touched, and settle once onto the wall on load. Photos are printed on white stock and held with masking tape. Running prose stays in a clear, highly legible sans so the hand-lettering never costs reading.\n\nThe system is light-only (`color-scheme: light`): it is a lit room, not a theme.",
+    "keyCharacteristics": [
+      "Colour means notation role; there are no decorative accents.",
+      "Two hands: marker lettering for anything written on a note or the paper, Atkinson Hyperlegible for prose.",
+      "Square, slightly rotated sticky notes with a warm, soft lift shadow; no rounded cards.",
+      "Paper materials throughout: plaster-noise wall, paper-noise roll with a torn top edge, masking tape, white-bordered prints, dashed marker rules.",
+      "Motion is physical and finite: place once, lift on hover, never loop."
+    ],
+    "rules": [
+      {
+        "name": "The Notation Rule",
+        "body": "Colour means role, never decoration. A notation colour appears only as the full surface of a note of that kind (or a direct derivative: a talk tab, a hover wash). Never as text colour, border accent, gradient, or icon tint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Means Act Rule",
+        "body": "Command blue is reserved for things the visitor can do, and every primary action is blue. A non-interactive blue note is a bug.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Ink Rule",
+        "body": "Secondary text on a coloured note uses the ink token for that note's hue (Olive Ink on yellow, Umber Ink on orange, Moss Ink on green), never Faded Ink, which greys out on saturated paper, and never a hard-coded literal. A new note colour that carries secondary text gets its own `ink-on-*` token.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Hands Rule",
+        "body": "If it is written on a note or on the paper as a heading or label, it is in marker. If it is a sentence meant to be read, it is in Atkinson, even when it sits on a sticky.",
+        "section": "typography"
+      },
+      {
+        "name": "The Swimlane Caps Rule",
+        "body": "Uppercase tracked text (0.05 to 0.06em) exists only where a workshop wall would have it: vertical swimlane labels and writing on pivot tape. Never as a label above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Physics Rule",
+        "body": "A shadow means an object sitting on a surface. Shadows are warm, soft and downward; they deepen only when an object is lifted (hover, placement) and return when it is pressed.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Note Rule",
+        "body": "Paper objects are square-cornered and tilted, never rounded and straight.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do pick a note's colour by its notation role: event for what happened, command for an action, actor for who, aggregate for the owning thing, policy for a stance, read model for proof, hotspot for a hard problem or refusal.",
+      "Do give every note its own small tilt (within about ±5deg) and the rest shadow; vary tilts so neighbours differ.",
+      "Do pair every primary command sticky with an actor note naming who it is for.",
+      "Do set headings, note text and labels in Shantell Sans and every sentence of prose in Atkinson Hyperlegible, even on a note.",
+      "Do tint secondary text on a coloured note toward that note's hue.",
+      "Do mount photos as white-bordered prints with masking tape.",
+      "Do show unknown content as a dashed empty note reading \"<what it will be> (to come)\" rather than inventing it."
+    ],
+    "donts": [
+      "Don't use a notation colour as a text colour, border accent, gradient or decorative spot; colour covers whole notes only.",
+      "Don't make anything blue that is not an action, or present a primary action in any colour but blue.",
+      "Don't round the corners of notes, prints, tape or buttons, or set them perfectly straight.",
+      "Don't use hard offset shadows, coloured glows or cool grey shadows; shadows are warm, soft and downward.",
+      "Don't lay content out as a uniform grid of identical cards; arrange notes as a flow by role.",
+      "Don't put uppercase tracked labels above headings; caps belong only on swimlane labels and tape.",
+      "Don't loop or re-trigger the placement animation, or animate notes that are not interactive on hover.",
+      "Don't introduce a dark theme; the wall is a lit room."
+    ]
+  }
+}

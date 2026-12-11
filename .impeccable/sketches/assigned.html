@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Roast Profile sketch</title>
+<style>
+:root{--paper:#E6EDDF;--grid:#BFCDB4;--grid2:#A9BB9C;--ink:#2B2E2A;--roast:#8A3A1C;--ref:#3E6A8A;--crack:#E0A526}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+background-size:12px 12px,12px 12px,60px 60px,60px 60px}
+.sheet{position:absolute;inset:32px 40px;border:2px solid var(--ink)}
+.hdr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 220px;border-bottom:2px solid var(--ink);height:64px}
+.hdr div{border-right:1px solid var(--ink);padding:8px 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.hdr b{display:block;font-size:22px;letter-spacing:0;text-transform:none;margin-top:4px}
+.hdr .cta{background:var(--roast);color:#fff;border:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;text-transform:none;letter-spacing:0}
+.thesis{position:absolute;left:28px;top:96px;width:860px;font-size:68px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.thesis em{font-style:normal;color:var(--roast)}
+.portrait{position:absolute;right:28px;top:96px;width:300px;height:300px;background:#6b6f68;border:2px solid var(--ink)}
+.portrait span{position:absolute;bottom:-28px;left:0;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+svg{position:absolute;left:0;bottom:0}
+</style></head><body>
+<div class="sheet">
+  <div class="hdr">
+    <div>Roaster<b>Brian Zambrano</b></div>
+    <div>Now<b>Staff SA, Temporal</b></div>
+    <div>Origin<b>Fort Collins, CO</b></div>
+    <div>Since<b>2000</b></div>
+    <div class="cta">Talk with me →</div>
+  </div>
+  <h1 class="thesis">I make distributed systems <em>keep their promises</em> — from events to agents.</h1>
+  <div class="portrait"><span>Sample: BZ-2026</span></div>
+  <svg width="1360" height="420" viewBox="0 0 1360 420">
+    <g font-family="Helvetica Neue,Arial" font-size="13" fill="#2B2E2A">
+      <rect x="47" y="60" width="640" height="320" fill="#3E6A8A" opacity=".08"/>
+      <rect x="687" y="60" width="223" height="320" fill="#3E6A8A" opacity=".14"/>
+      <rect x="910" y="60" width="270" height="320" fill="#8A3A1C" opacity=".10"/>
+      <rect x="1180" y="60" width="88" height="320" fill="#8A3A1C" opacity=".18"/>
+      <rect x="1268" y="60" width="44" height="320" fill="#E0A526" opacity=".35"/>
+      <text x="56" y="80" font-size="24" font-weight="700">Builder</text>
+      <text x="696" y="80" font-size="24" font-weight="700">Architect</text>
+      <text x="918" y="80" font-size="24" font-weight="700">Serverless · EDA</text>
+      <text x="1186" y="80" font-size="24" font-weight="700">GenAI</text>
+      <path d="M47 300 C 120 340, 200 330, 320 300 S 640 210, 820 180 S 1100 130, 1312 112" fill="none" stroke="#3E6A8A" stroke-width="2" stroke-dasharray="6 6"/>
+      <path d="M47 280 C 110 330, 190 320, 320 290 S 640 190, 820 160 S 1100 110, 1312 96" fill="none" stroke="#8A3A1C" stroke-width="5"/>
+      <line x1="47" y1="380" x2="1312" y2="380" stroke="#2B2E2A" stroke-width="2"/>
+      <g stroke="#2B2E2A">
+        <line x1="440" y1="380" x2="440" y2="232"/><line x1="867" y1="380" x2="867" y2="166"/>
+        <line x1="1085" y1="380" x2="1085" y2="140"/><line x1="1228" y1="380" x2="1228" y2="118"/>
+      </g>
+      <g font-size="22" font-weight="700">
+        <rect x="440" y="206" width="150" height="28" fill="#2B2E2A"/><text x="448" y="227" fill="#E6EDDF">RoastLog</text>
+        <rect x="867" y="140" width="120" height="28" fill="#2B2E2A"/><text x="875" y="161" fill="#E6EDDF">The book</text>
+        <rect x="1085" y="114" width="122" height="28" fill="#2B2E2A"/><text x="1093" y="135" fill="#E6EDDF">re:Invent</text>
+        <rect x="1228" y="92" width="80" height="28" fill="#E0A526"/><text x="1236" y="113">NOW</text>
+      </g>
+      <text x="47" y="404">2000</text><text x="520" y="404">2010</text><text x="993" y="404">2020</text><text x="1280" y="404">2026</text>
+    </g>
+  </svg>
+</div>
+</body></html>

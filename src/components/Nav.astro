@@ -1,0 +1,83 @@
+---
+const links = [
+  { href: '#timeline', label: 'Timeline' },
+  { href: '#practice', label: 'How I think' },
+  { href: '#built', label: 'Built' },
+  { href: '#talks', label: 'Talks' },
+  { href: '#writing', label: 'Writing' },
+];
+---
+
+<nav class="nav" aria-label="Sections">
+  <a class="home" href="/">brianz.bz</a>
+  <ul>
+    {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
+  <a class="contact cmd-link" href="#contact">Get in touch</a>
+</nav>
+
+<style>
+  .nav {
+    max-width: 1520px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--gutter);
+    font-family: var(--font-marker);
+    color: var(--wall-ink);
+  }
+
+  .home {
+    font-weight: 760;
+    font-size: var(--step-1);
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0 0 0 auto;
+    padding: 0;
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  ul a {
+    font-weight: 600;
+    text-decoration: none;
+    padding-block: 0.25rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 260ms var(--ease-out);
+  }
+
+  ul a:hover {
+    background-size: 100% 2px;
+  }
+
+  .contact {
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 900px) {
+    .nav {
+      flex-wrap: wrap;
+      gap: var(--space-3) var(--space-5);
+    }
+    .contact {
+      margin-left: auto;
+    }
+    ul {
+      order: 3;
+      width: 100%;
+      margin: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: var(--space-5);
+      font-size: var(--step--1);
+    }
+    ul li {
+      flex: none;
+    }
+  }
+</style>

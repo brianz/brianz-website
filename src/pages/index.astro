@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Timeline from '../components/Timeline.svelte';
+import Practices from '../components/Practices.astro';
+import Built from '../components/Built.astro';
+import Talks from '../components/Talks.astro';
+import Writing from '../components/Writing.astro';
+import Contact from '../components/Contact.astro';
+import { lanes, timeline } from '../data/site';
+---
+
+<Base
+  title="Brian Zambrano · Reliable systems, from events to agents"
+  description="Brian Zambrano is a Staff Solutions Architect at Temporal, former AWS Generative AI Innovation Center architect, serverless author and re:Invent speaker. Speaking and advisory on durable execution, event-driven architecture and AI agents."
+>
+  <Nav />
+  <main class="paper">
+    <Hero />
+
+    <section class="wrap timeline-section" id="timeline" aria-labelledby="timeline-title">
+      <Timeline client:visible title="The timeline, 2001 to now" columns={timeline} lanes={lanes} />
+      <script is:inline>
+        // Open the roll on its newest end before first paint (desktop only; phones lay it out vertically).
+        // Extends the paper just enough that the newest end of the roll is also a
+        // whole-column position, so both edges of the opening window land cleanly.
+        document.querySelectorAll('[data-roll]').forEach(function (r) {
+          if (getComputedStyle(r).overflowX === 'visible') return;
+          var board = r.querySelector('.board');
+          var pad = parseFloat(getComputedStyle(r).scrollPaddingLeft) || 0;
+          var max = r.scrollWidth - r.clientWidth;
+          var base = r.getBoundingClientRect().left - r.scrollLeft;
+          var target = max;
+          var found = false;
+          r.querySelectorAll('.col').forEach(function (c) {
+            var s = c.getBoundingClientRect().left - base - pad;
+            if (s >= max - 1 && (!found || s < target)) {
+              target = s;
+              found = true;
+            }
+          });
+          if (board && target > max) board.style.paddingRight = target - max + 'px';
+          r.scrollLeft = target;
+        });
+      </script>
+    </section>
+
+    <Practices />
+    <Built />
+    <Talks />
+    <Writing />
+    <Contact />
+
+    <footer class="wrap footer">
+      <p>© {new Date().getFullYear()} Brian Zambrano · Fort Collins, Colorado</p>
+      <p>Built with Astro and Svelte. Laid out like an EventStorming wall.</p>
+    </footer>
+  </main>
+</Base>
+
+<style>
+  .timeline-section {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-8);
+  }
+
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-7);
+    border-top: 2px dashed var(--rule);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  main {
+    margin-bottom: var(--space-8);
+  }
+</style>

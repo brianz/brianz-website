@@ -1,0 +1,111 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import TalkPlayer from './TalkPlayer.svelte';
+import { talks } from '../data/site';
+import stage from '../assets/photos/reinvent-2025-api312-stage.jpg';
+import dc from '../assets/photos/dc-summit-2026-aim302.jpg';
+import pin from '../assets/photos/reinvent-7th-year-pin.jpg';
+
+const thumbs = import.meta.glob<{ default: ImageMetadata }>('../assets/talks/*.jpg', { eager: true });
+
+const items = await Promise.all(
+  talks.map(async (t) => {
+    const mod = t.youtube ? thumbs[`../assets/talks/${t.youtube}.jpg`] : undefined;
+    const thumb = mod ? (await getImage({ src: mod.default, width: 960, format: 'webp' })).src : undefined;
+    return { ...t, thumb };
+  }),
+);
+
+const recorded = talks.filter((t) => t.youtube).length;
+---
+
+<section class="section wrap" id="talks" aria-labelledby="talks-title">
+  <div class="section-head">
+    <h2 id="talks-title">On stage</h2>
+    <p>
+      Five re:Invent sessions, GOTO, AWS Summits, workshops and live streams, {recorded} of them recorded. I speak about
+      event-driven systems, agents and the reliability that ties them together.
+    </p>
+  </div>
+
+  <div class="layout">
+    <div class="photos">
+      <figure class="print stage" style="--tilt:-1.6deg">
+        <span class="tape" style="top:-12px; left:28%; rotate:-4deg"></span>
+        <Image src={stage} alt="Brian Zambrano and Kim Wendt on stage in front of the API312 title slide at AWS re:Invent 2025" widths={[360, 540, 720]} sizes="(max-width: 900px) 60vw, 30vw" loading="eager" decoding="auto" />
+        <figcaption>API312 at re:Invent 2025, with Kim Wendt</figcaption>
+      </figure>
+      <figure class="print dc" style="--tilt:2.4deg">
+        <span class="tape" style="top:-12px; right:18%; rotate:5deg"></span>
+        <Image src={dc} alt="Brian Zambrano and Kate Zimmerman in front of the AIM302 title slide at the AWS DC Summit" widths={[320, 480, 640]} sizes="(max-width: 900px) 70vw, 26vw" decoding="auto" />
+        <figcaption>AIM302 at the AWS DC Summit 2026, with Kate Zimmerman</figcaption>
+      </figure>
+      <figure class="print pin" style="--tilt:-3deg">
+        <span class="tape" style="top:-10px; left:30%; width:64px; rotate:3deg"></span>
+        <Image src={pin} alt="An enamel pin reading 7th year at re:Invent on a conference lanyard" widths={[200, 320, 400]} sizes="(max-width: 900px) 34vw, 13vw" decoding="auto" />
+        <figcaption>Seven years at re:Invent</figcaption>
+      </figure>
+    </div>
+
+    <TalkPlayer client:idle talks={items} featured="CepG9H-aFLk" />
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+    gap: var(--space-7) clamp(2rem, 4vw, 4.5rem);
+    align-items: start;
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6) var(--space-5);
+    align-items: start;
+    padding-top: var(--space-3);
+  }
+
+  .stage {
+    grid-column: 1 / -1;
+    width: 86%;
+  }
+
+  .dc {
+    grid-column: 1 / -1;
+    width: 88%;
+    justify-self: end;
+    margin-top: calc(var(--space-7) * -1);
+  }
+
+  .pin {
+    width: 62%;
+    margin-top: calc(var(--space-5) * -1);
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .photos {
+      grid-template-columns: 1.3fr 1fr;
+    }
+    .stage {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      width: 100%;
+    }
+    .dc {
+      grid-column: 2;
+      width: 100%;
+      margin-top: 0;
+    }
+    .pin {
+      grid-column: 2;
+      width: 80%;
+      margin-top: 0;
+    }
+  }
+</style>

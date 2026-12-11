@@ -1,0 +1,95 @@
+---
+import CommandSticky from './CommandSticky.svelte';
+import EmailReveal from './EmailReveal.svelte';
+import Icon from './Icon.astro';
+import { person } from '../data/site';
+---
+
+<section class="section wrap contact" id="contact" aria-labelledby="contact-title">
+  <div class="section-head">
+    <h2 id="contact-title">Start a conversation</h2>
+    <p>
+      I take on a small number of speaking and advisory engagements: keynotes and conference talks, EventStorming and
+      architecture workshops, and ongoing advice for engineering leaders and founders.
+    </p>
+  </div>
+
+  <div class="board">
+    <CommandSticky client:idle label="Invite me to speak" actor="Conference or meetup organizer" intent="speak" tilt={-1} actorTilt={4} />
+    <CommandSticky client:idle label="Ask about advising" actor="Engineering leader or founder" intent="advise" tilt={1.3} actorTilt={-3} />
+    <CommandSticky client:idle label="Say hello" actor="Podcast host or fellow builder" intent="hello" tilt={-0.6} actorTilt={2} />
+    <p class="sticky sticky--hotspot not" style="--tilt:3deg">Not taking on hands-on contract coding.</p>
+  </div>
+
+  <div class="direct">
+    <EmailReveal client:visible />
+    <ul class="links">
+      <li><a href={person.linkedin} rel="noopener"><Icon name="linkedin" /> LinkedIn</a></li>
+      <li><a href={person.github} rel="noopener"><Icon name="github" /> GitHub</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.75fr);
+    gap: var(--space-6) clamp(1.25rem, 2.5vw, 2.5rem);
+    align-items: start;
+  }
+
+  .not {
+    margin-top: 2.6rem;
+    font-size: var(--step-0);
+    font-weight: 620;
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    min-height: 7rem;
+  }
+
+  .direct {
+    margin-top: var(--space-8);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-5) var(--space-7);
+  }
+
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-6);
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    font-family: var(--font-marker);
+    font-weight: 650;
+    font-size: var(--step-0);
+  }
+
+  .links :global(svg) {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  @media (max-width: 1080px) {
+    .board {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .board {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .not {
+      margin-top: 0;
+      min-height: 0;
+      justify-self: start;
+    }
+  }
+</style>

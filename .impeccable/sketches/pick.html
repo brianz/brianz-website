@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EventStorming Wall sketch</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#D8CDBB;font-family:"Marker Felt","Helvetica Neue",Arial,sans-serif;color:#1A1A1A}
+.paper{position:absolute;left:0;right:0;top:70px;height:760px;background:#F7F5EE;box-shadow:0 2px 0 #c9bfae}
+.timeline{position:absolute;left:40px;right:40px;top:520px;height:4px;background:#1A1A1A}
+.timeline:after{content:"";position:absolute;right:-6px;top:-8px;border:10px solid transparent;border-left:14px solid #1A1A1A}
+.s{position:absolute;width:180px;height:180px;padding:16px;font-size:26px;line-height:1.1;box-shadow:2px 4px 0 rgba(0,0,0,.12)}
+.ev{background:#FF9A3C}.cmd{background:#6EC1F0}.agg{background:#FFE45C}.hot{background:#FF5FA2;transform:rotate(4deg)}
+.agg.big{left:60px;top:40px;width:560px;height:400px;font-size:64px;line-height:1.02;padding:28px;font-weight:700}
+.agg.big small{display:block;font-size:26px;margin-top:20px;font-weight:400}
+.pivot{position:absolute;top:20px;bottom:20px;width:6px;background:#1A1A1A;opacity:.85}
+nav{position:absolute;top:22px;left:40px;right:40px;display:flex;gap:40px;font-size:24px}
+nav b{margin-right:auto}
+</style></head><body>
+<nav><b>brianz.bz</b><span>Talks</span><span>Built</span><span>Advice</span></nav>
+<div class="paper">
+  <div class="s agg big">Brian Zambrano<small>Making distributed systems reliable — from events to agents.</small></div>
+  <div class="s cmd" style="left:660px;top:60px;width:220px">Invite me to speak</div>
+  <div class="s cmd" style="left:660px;top:260px;width:220px">Ask for advice</div>
+  <div class="s hot" style="left:930px;top:90px">Agents fail halfway through</div>
+  <div class="s hot" style="left:1150px;top:60px;transform:rotate(-3deg)">Events lost between services</div>
+  <div class="timeline"></div>
+  <div class="pivot" style="left:1060px"></div>
+  <div class="s ev" style="left:60px;top:560px">RoastLog Founded</div>
+  <div class="s ev" style="left:270px;top:560px">Book Published</div>
+  <div class="s ev" style="left:480px;top:560px">Joined AWS</div>
+  <div class="s ev" style="left:690px;top:560px">re:Invent Talk Given</div>
+  <div class="s ev" style="left:880px;top:560px">Agents Shipped</div>
+  <div class="s ev" style="left:1090px;top:560px">Joined Temporal</div>
+</div>
+</body></html>

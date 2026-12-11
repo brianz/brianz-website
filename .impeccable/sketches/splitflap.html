@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Split-Flap Departures sketch</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#8C9197;font-family:"Helvetica Neue Condensed","Arial Narrow",Arial,sans-serif;color:#F2F2F2}
+.frame{position:absolute;inset:28px;background:#121212;border:10px solid #6f747a;padding:28px 32px}
+h1{font-size:64px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;display:flex;justify-content:space-between}
+h1 span{color:#F2A900}
+.cols{display:grid;grid-template-columns:150px 1fr 300px 220px;gap:16px;margin:22px 0 10px;color:#8C9197;font-size:22px;text-transform:uppercase;letter-spacing:.1em}
+.row{display:grid;grid-template-columns:150px 1fr 300px 220px;gap:16px;margin-bottom:12px;align-items:center}
+.cells{display:flex;gap:3px}
+.c{display:inline-block;background:#1f1f1f;border-top:1px solid #333;height:56px;line-height:56px;padding:0 10px;font-size:36px;text-transform:uppercase;font-weight:700;position:relative}
+.c:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#000}
+.now .c{color:#F2A900}
+.lamp{width:22px;height:22px;border-radius:50%;background:#F2A900;display:inline-block;margin-right:12px}
+.cta{position:absolute;left:32px;right:32px;bottom:28px;background:#F2A900;color:#121212;font-size:40px;font-weight:700;padding:20px 28px;text-transform:uppercase;letter-spacing:.04em}
+</style></head><body>
+<div class="frame">
+  <h1>Brian Zambrano — Departures <span>10:42</span></h1>
+  <div class="cols"><span>Code</span><span>Destination</span><span>Venue</span><span>Status</span></div>
+  <div class="row now"><span class="c">NOW</span><span class="c">Temporal · Staff SA</span><span class="c">Named Growth</span><span class="c"><i class="lamp"></i>On time</span></div>
+  <div class="row"><span class="c">AIM302</span><span class="c">Agentic foundations</span><span class="c">DC Summit 26</span><span class="c">Departed</span></div>
+  <div class="row"><span class="c">API312</span><span class="c">Zero to millions</span><span class="c">re:Invent 25</span><span class="c">Departed</span></div>
+  <div class="row"><span class="c">CNS373</span><span class="c">Q + MCP servers</span><span class="c">re:Invent 25</span><span class="c">Departed</span></div>
+  <div class="row"><span class="c">API307</span><span class="c">EDA at scale</span><span class="c">re:Invent 24</span><span class="c">Departed</span></div>
+  <div class="row"><span class="c">GOTO</span><span class="c">EDA meets DDD</span><span class="c">GOTO 2023</span><span class="c">Departed</span></div>
+  <div class="cta">Now boarding: speaking &amp; advisory →</div>
+</div>
+</body></html>
