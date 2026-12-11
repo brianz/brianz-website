@@ -16,13 +16,23 @@ export const hotspots = [
   'The pilot that never ships',
 ];
 
-export type Lane = 'career' | 'built' | 'stage';
+export type Lane = 'career' | 'built' | 'speaking';
+
+export interface TimelineLink {
+  label: string;
+  href: string;
+  /** 'watch' shows a play mark; anything else shows the external-link mark. */
+  kind?: 'watch' | 'visit';
+}
 
 export interface TimelineEvent {
   lane: Lane;
   text: string;
   detail?: string;
+  links?: TimelineLink[];
 }
+
+const yt = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 export interface TimelineColumn {
   year: string;
@@ -34,7 +44,7 @@ export interface TimelineColumn {
 export const lanes: { id: Lane; label: string }[] = [
   { id: 'career', label: 'Career' },
   { id: 'built', label: 'Built' },
-  { id: 'stage', label: 'Stage' },
+  { id: 'speaking', label: 'Speaking' },
 ];
 
 export const timeline: TimelineColumn[] = [
@@ -45,13 +55,13 @@ export const timeline: TimelineColumn[] = [
     year: '2009',
     events: [
       { lane: 'career', text: 'Joined Eventbrite', detail: 'Hadoop pipelines, real-time event cache' },
-      { lane: 'built', text: 'RoastLog Founded', detail: 'Roasting software for specialty coffee' },
+      { lane: 'built', text: 'RoastLog Founded', detail: 'Roasting software for specialty coffee', links: [{ label: 'roastlog.com', href: 'https://roastlog.com' }] },
     ],
   },
   { year: '2010', events: [{ lane: 'built', text: 'Best New Product Won', detail: 'Specialty Coffee Association of America' }] },
   { year: '2014', events: [{ lane: 'career', text: 'Monolith Split into Services', detail: 'Lead Architect, Clearcare; first payments service moved $1M/day' }] },
   { year: '2016', events: [{ lane: 'career', text: 'Cloud Practice Lead Named', detail: 'Very: serverless, data pipelines, Alexa prototypes' }] },
-  { year: '2018', events: [{ lane: 'built', text: 'Book Published', detail: 'Serverless Design Patterns and Best Practices (Packt)' }] },
+  { year: '2018', events: [{ lane: 'built', text: 'Book Published', detail: 'Serverless Design Patterns and Best Practices (Packt)', links: [{ label: 'The book', href: 'https://www.amazon.com/Serverless-Design-Patterns-Best-Practices-ebook/dp/B0773M31S5' }] }] },
   {
     year: '2019',
     pivot: 'Joined AWS',
@@ -63,40 +73,40 @@ export const timeline: TimelineColumn[] = [
   {
     year: '2022',
     events: [
-      { lane: 'career', text: 'Serverless Specialist Named', detail: 'Led technical GTM for event-driven architecture' },
-      { lane: 'stage', text: 'First re:Invent Talk Given', detail: 'API205: parallelism with Step Functions and Lambda' },
+      { lane: 'career', text: 'Serverless Specialist Named', detail: 'Led technical GTM for event-driven architecture', links: [{ label: 'AWS EDA', href: 'https://aws.amazon.com/event-driven-architecture/' }] },
+      { lane: 'speaking', text: 'First re:Invent Talk Given', detail: 'API205: parallelism with Step Functions and Lambda', links: [{ label: 'Watch', href: yt('SG6_oy72hh4'), kind: 'watch' }] },
     ],
   },
   {
     year: '2023',
     events: [
-      { lane: 'built', text: 'EventStorming Workshop Built', detail: '3-day program; 150+ facilitators trained' },
-      { lane: 'stage', text: 'NoCo AWS Meetup Founded', detail: 'Monthly, Northern Colorado' },
-      { lane: 'stage', text: 'GOTO Talk Given', detail: 'Accelerating EDA with Domain-Driven Design' },
+      { lane: 'built', text: 'EventStorming Working Group Led', detail: 'Built it inside AWS; 150+ facilitators trained' },
+      { lane: 'speaking', text: 'NoCo AWS Meetup Founded', detail: 'Monthly, Northern Colorado', links: [{ label: 'Meetup', href: 'https://www.meetup.com/noco-aws-meetup/' }] },
+      { lane: 'speaking', text: 'GOTO Talk Given', detail: 'Accelerating EDA with Domain-Driven Design', links: [{ label: 'Watch', href: yt('FG4UOoEJvBc'), kind: 'watch' }] },
     ],
   },
   {
     year: '2024',
     events: [
       { lane: 'career', text: 'GenAI Innovation Center Joined', detail: 'Sr. Deep Learning Architect, AWS' },
-      { lane: 'stage', text: 'Two re:Invent Talks Given', detail: 'API307 and API208' },
+      { lane: 'speaking', text: 'Two re:Invent Talks Given', detail: 'API307 and API208', links: [{ label: 'API307', href: yt('dy7UXS7ur14'), kind: 'watch' }, { label: 'API208', href: yt('CLBlmazHeIE'), kind: 'watch' }] },
     ],
   },
   {
     year: '2025',
     events: [
-      { lane: 'built', text: 'FAST Open-Sourced', detail: 'Fullstack AgentCore Solution Template' },
-      { lane: 'stage', text: 'Two re:Invent Talks Given', detail: 'API312 and CNS373' },
+      { lane: 'built', text: 'FAST Open-Sourced', detail: 'Fullstack AgentCore Solution Template', links: [{ label: 'GitHub', href: 'https://github.com/awslabs/fullstack-solution-template-for-agentcore' }] },
+      { lane: 'speaking', text: 'Two re:Invent Talks Given', detail: 'API312 and CNS373', links: [{ label: 'API312', href: yt('CepG9H-aFLk'), kind: 'watch' }, { label: 'CNS373', href: yt('mc-xgXdVEhc'), kind: 'watch' }] },
     ],
   },
   {
     year: '2026',
     pivot: 'Joined Temporal',
     events: [
-      { lane: 'built', text: 'PickleCraft Preview Launched', detail: 'AI training for pickleball students' },
-      { lane: 'stage', text: 'DC Summit Talk Given', detail: 'AIM302: foundations for agentic apps' },
-      { lane: 'stage', text: 'Explore DDD Workshop Run', detail: 'You Inherited the EventStorming Board. Now What?' },
-      { lane: 'career', text: 'Joined Temporal', detail: 'Staff Solutions Architect, Named Growth' },
+      { lane: 'built', text: 'PickleCraft Preview Launched', detail: 'AI training for pickleball students', links: [{ label: 'picklecraft.ai', href: 'https://picklecraft.ai' }] },
+      { lane: 'speaking', text: 'DC Summit Talk Given', detail: 'AIM302: foundations for agentic apps' },
+      { lane: 'speaking', text: 'Explore DDD Workshop Run', detail: 'You Inherited the EventStorming Board. Now What?', links: [{ label: 'exploreddd.com', href: 'https://exploreddd.com/' }] },
+      { lane: 'career', text: 'Joined Temporal', detail: 'Staff Solutions Architect, Named Growth', links: [{ label: 'temporal.io', href: 'https://temporal.io' }] },
     ],
   },
 ];

@@ -131,6 +131,21 @@
                 <li class="sticky sticky--event event" style:--tilt="{tilt(c, i)}deg">
                   <span class="text">{event.text}</span>
                   <span class="detail"><span class="lane-tag">{`${laneLabel(event.lane)} · `}</span>{event.detail ?? ''}</span>
+                  {#if event.links?.length}
+                    <span class="links">
+                      {#each event.links as link (link.href)}
+                        <a class="go" href={link.href} rel="noopener" draggable="false">
+                          {#if link.kind === 'watch'}
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+                            {#if link.label !== 'Watch'}<span class="visually-hidden">Watch </span>{/if}
+                          {:else}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6" /><path d="M20 4 11 13" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                          {/if}
+                          {link.label}<span class="visually-hidden">{` (${event.text}, ${column.year})`}</span>
+                        </a>
+                      {/each}
+                    </span>
+                  {/if}
                 </li>
               {/each}
             </ul>
@@ -321,6 +336,48 @@
 
   .lane-tag {
     display: none;
+  }
+
+  /* links on an event card are small blue command tabs: blue means act */
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.2rem;
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    background: var(--command);
+    color: var(--ink);
+    font-family: var(--font-marker);
+    font-weight: 650;
+    font-size: 0.8rem;
+    line-height: 1;
+    min-height: 1.75rem; /* clears the 24px WCAG 2.2 target size */
+    padding: 0.32rem 0.5rem 0.38rem 0.42rem;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgb(40 30 10 / 0.25);
+    rotate: -1.5deg;
+    transition: translate 200ms var(--ease-out), box-shadow 200ms var(--ease-out), rotate 200ms var(--ease-out);
+  }
+
+  .go:nth-child(even) {
+    rotate: 1.2deg;
+  }
+
+  .go:hover {
+    translate: 0 -2px;
+    rotate: 0deg;
+    box-shadow: var(--sticky-shadow);
+  }
+
+  .go svg {
+    width: 0.85em;
+    height: 0.85em;
+    flex: none;
   }
 
   .pivot {
